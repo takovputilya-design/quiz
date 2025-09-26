@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Админка — Quiz Party</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    #adminBlock { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 18px; box-shadow: 0 4px 32px #dde4ff44; padding: 32px 22px;}
+    #playersTable { width: 100%; border-collapse: collapse; margin-top: 24px; }
+    #playersTable th, #playersTable td { padding: 7px 4px; border: 1px solid #dde4ff;}
+    #playersTable th { background: #eaefff;}
+    .editBtn, .saveBtn { padding: 4px 12px; border-radius: 7px; border: none; background: #5566ee; color: #fff; cursor: pointer; margin: 0 2px;}
+    .editBtn:hover, .saveBtn:hover { background: #3749b6;}
+    .emoji-choice { font-size: 1.3em; cursor:pointer; padding: 2px 6px; border-radius: 7px; border: 2px solid transparent; }
+    .emoji-choice.selected { border-color: #5566ee; background: #eaefff;}
+  </style>
+</head>
+<body>
+  <div id="adminBlock" style="display:none;">
+    <h1>Админка</h1>
+    <button id="addPackBtn" style="margin-bottom:16px;">Добавить пак вопросов</button>
+    <form id="uploadPackForm" enctype="multipart/form-data" style="margin:24px 0;">
+      <h3>Загрузить новый пак вопросов (.json)</h3>
+      <input type="file" id="packFile" accept=".json" required>
+      <input type="text" id="packName" placeholder="Имя пака (без .json)" required>
+      <button type="submit">Загрузить</button>
+      <div id="uploadMsg"></div>
+    </form>
+    <h2>Игроки</h2>
+    <div id="playersArea"></div>
+  </div>
+  <div id="loginAdminBlock" style="max-width:420px; margin:60px auto; background:#fff; border-radius:16px; box-shadow:0 4px 24px #dde4ff66; padding:30px 22px;">
+    <h2>Вход в админку</h2>
+    <form id="adminLoginForm">
+      <input type="password" id="adminPassword" placeholder="Пароль" required minlength="4"/>
+      <button type="submit">Войти</button>
+    </form>
+    <div id="adminLoginMsg"></div>
+  </div>
+  <script>
+    let adminLogged = false;
+    const emojiList = [
+      "😀","😃","😄","😁","😆","😅","😂","🤣","😊","😇","🙂","🙃","😉","😌","😍","🥰","😘","😗","😙","😚",
+      "😋","😜","🤪","😝","🤑","🤗","🤩","🥳","😏","😎","🤓","🧐","😕","😟","🙁","☹️","😮","😯","😲","🥺",
+      "😳","🥵","🥶","😱","😨","😰","😥","😢","😭","😤","😠","😡","🤬","🤯","😬","😵","🤠","😈","👿","👹"
+    ];
+    document.getElementById('adminLoginForm').onsubmit = function(e){
+      e.preventDefault();
+      const pass = document.getElementById('adminPassword').value;
+      if(pass === 'gomel'){
+        adminLogged = true;
+        document.getElementById('loginAdminBlock').style.display = "none";
+        document.getElementById('adminBlock').style.display = "";
+        loadPlayers();
+      }else{
+        document.getElementById('adminLoginMsg').textContent = "Неверный пароль!";
+      }
+    };
+
+    document.getElementById('addPackBtn').onclick = function(){
+      alert("Добавление паков будет реализовано позже!");
+    };
+
+    // Загрузка пака
+    document.getElementById('uploadPackForm').onsubmit = async function(e){
+      e.preventDefault();
+      const fileInput = document.getElementById('packFile');
+      const nameInput = document.getElementById('packName');
+      if(!fileInput.files.length || !nameInput.value.trim()) return;
+      const data = new FormData();
+      data.append('pack', fileInput.files[0]);
+      data.append('packName', nameInput.value.trim());
+      const res = await fetch('/admin/uploadpack', { method: 'POST', body: data });
+      const result = await res.json();
+      document.getElementById('uploadMsg').textContent = result.message;
+    };
+
+    function loadPlayers(){
+      fetch('/admin/users').then(r=>r.json()).then(users=>{
+        const area = document.getElementById('playersArea');
+        area.innerHTML = `
+          <table id="playersTable">
+            <tr>
+              <th>Аватар</th>
+              <th>Ник</th>
+              <th>Игры</th>
+              <th>Побед</th>
+              <th>Очков</th>
+              <th>Прав. отв.</th>
+              <th>Действия</th>
+            </tr>
+            ${users.map((u,i)=>`
+              <tr id="row-${i}">
+                <td><span style="font-size:2em;">${u.avatar}</span></td>
+                <td>${u.username}</td>
+                <td>${u.stats.gamesPlayed}</td>
+                <td>${u.stats.gamesWon}</td>
+                <td>${u.stats.totalScore}</td>
+                <td>${u.stats.correctAnswers}</td>
+                <td>
+                  <button class="editBtn" onclick="editUser(${i})">Редактировать</button>
+                </td>
+              </tr>
+            `).join('')}
+          </table>
+        `;
+        window.usersList = users;
+      });
+    }
+
+    window.editUser = function(idx){
+      const user = window.usersList[idx];
+      const tr = document.getElementById('row-'+idx);
+      tr.innerHTML = `
+        <td>
+          <div id="emojiSelect-${idx}">
+            ${emojiList.map(e=>`
+              <span 
+                class="emoji-choice${user.avatar===e?' selected':''}" 
+                onclick="selectAvatar(${idx},'${e}')"
+                >${e}</span>
+            `).join('')}
+          </div>
+        </td>
+        <td><input type="text" id="editName-${idx}" value="${user.username}" style="width:90px;"/></td>
+        <td><input type="number" id="editGames-${idx}" value="${user.stats.gamesPlayed}" style="width:60px;"/></td>
+        <td><input type="number" id="editWins-${idx}" value="${user.stats.gamesWon}" style="width:60px;"/></td>
+        <td><input type="number" id="editScore-${idx}" value="${user.stats.totalScore}" style="width:60px;"/></td>
+        <td><input type="number" id="editCorrect-${idx}" value="${user.stats.correctAnswers}" style="width:60px;"/></td>
+        <td>
+          <button class="saveBtn" onclick="saveUser(${idx})">Сохранить</button>
+          <button class="editBtn" onclick="loadPlayers()">Отмена</button>
+        </td>
+      `;
+      window.selectedAvatar = user.avatar;
+    };
+
+    window.selectAvatar = function(idx, emoji){
+      window.selectedAvatar = emoji;
+      document.querySelectorAll(`#emojiSelect-${idx} .emoji-choice`).forEach(el=>el.classList.remove('selected'));
+      document.querySelector(`#emojiSelect-${idx} .emoji-choice[onclick*="'${emoji}'"]`).classList.add('selected');
+    };
+
+    window.saveUser = function(idx){
+      const user = window.usersList[idx];
+      const newUser = {
+        username: document.getElementById('editName-'+idx).value.trim(),
+        avatar: window.selectedAvatar,
+        stats: {
+          gamesPlayed: +document.getElementById('editGames-'+idx).value,
+          gamesWon: +document.getElementById('editWins-'+idx).value,
+          totalScore: +document.getElementById('editScore-'+idx).value,
+          correctAnswers: +document.getElementById('editCorrect-'+idx).value
+        }
+      };
+      fetch('/admin/useredit', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ oldUsername: user.username, ...newUser })
+      }).then(r=>r.json()).then(data=>{
+        if(data.success){
+          loadPlayers();
+        }else{
+          alert(data.message||"Ошибка сохранения");
+        }
+      });
+    };
+  </script>
+</body>
+</html>

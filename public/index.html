@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz Party Game</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div id="app">
+    <h1>Quiz Party</h1>
+    <div id="userInfo" style="margin-bottom:14px;"></div>
+    <form id="joinForm" style="display:none;">
+      <input type="text" id="username" placeholder="Ваше имя" required readonly/>
+      <input type="text" id="room" placeholder="Код комнаты" required />
+      <button type="submit">Присоединиться</button>
+    </form>
+    <div id="gameArea" style="display:none;">
+      <div id="packTitleBlock" style="font-size:1.3em; font-weight:600; margin-bottom:14px; display:none;"></div>
+      <div id="timerBlock"></div>
+      <div id="questionBlock"></div>
+      <div id="choicesBlock"></div>
+      <div id="openBlock"></div>
+      <h2 id="playersTitle" style="margin:16px 0 6px 0;">Игроки в комнате:</h2>
+      <ul id="playersList"></ul>
+      <div id="roundInfoBlock"></div>
+      <div id="endBlock"></div>
+    </div>
+    <p style="margin-top:18px;">
+      <a href="profile.html">Профиль</a>
+      <span id="logoutLink" style="display:none;"> | <a href="#" id="logoutBtnLink">Выйти</a></span>
+    </p>
+    <!-- Кнопка к вводу комнаты будет появляться только после окончания игры -->
+    <div id="backToRoomWrapper" style="display:none; text-align:center; margin-top:20px;">
+      <button id="backToRoomBtn" style="font-size:1.1em;">К вводу комнаты</button>
+    </div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="user.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>

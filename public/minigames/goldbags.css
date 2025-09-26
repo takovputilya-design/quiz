@@ -1,0 +1,32 @@
+body {
+  background: #f7f9ff;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #2c2c4e;
+  text-align: center;
+}
+
+#bags {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.bag {
+  width: 70px;
+  height: 90px;
+  background: #d3b36a;
+  border-radius: 18px 18px 40px 40px;
+  border: 3px solid #a88f48;
+  cursor: pointer;
+  font-size: 2.3em;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s, border 0.2s;
+}
+.bag.selected { box-shadow: 0 0 18px #5566ee88; border-color: #5566ee; }
+.bag.revealed { background:#fffbe3; border-color:#e2c96c; }
+.bag.gold { background: #ffe066; border-color: #e2b100; }
+#result { margin-top: 18px; font-size: 1.25em; }
+#players { margin-top: 16px; }

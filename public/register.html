@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Регистрация — Quiz Party</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    #avatars { display: flex; flex-wrap: wrap; gap: 5px; max-width: 350px; }
+    .avatar { font-size: 2em; cursor: pointer; border-radius: 8px; padding: 2px 6px; transition: box-shadow .2s, border .2s; }
+    .avatar.selected { border:2px solid #5566ee; box-shadow:0 0 8px #5566ee55; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h1>Регистрация</h1>
+    <form id="registerForm">
+      <input type="text" id="regUsername" placeholder="Никнейм" required maxlength="20"/>
+      <input type="password" id="regPassword" placeholder="Пароль" required minlength="4"/>
+      <input type="text" id="regCode" placeholder="Оригинальный код" required />
+      <div id="avatarSelect">
+        <label>Выберите аватар:</label>
+        <div id="avatars"></div>
+        <input type="hidden" id="regAvatar" value="😀"/>
+      </div>
+      <button type="submit">Зарегистрироваться</button>
+    </form>
+    <div id="registerMessage"></div>
+    <p style="margin-top:18px;">Уже есть аккаунт? <a href="login.html">Войти</a></p>
+  </div>
+  <script>
+    // 60 emoji
+    const emojiList = [
+      "😀","😃","😄","😁","😆","😅","😂","🤣","😊","😇","🙂","🙃","😉","😌","😍","🥰","😘","😗","😙","😚",
+      "😋","😜","🤪","😝","🤑","🤗","🤩","🥳","😏","😎","🤓","🧐","😕","😟","🙁","☹️","😮","😯","😲","🥺",
+      "😳","🥵","🥶","😱","😨","😰","😥","😢","😭","😤","😠","😡","🤬","🤯","😬","😵","🤠","😈","👿","👹"
+    ];
+    const avatarsDiv = document.getElementById('avatars');
+    const regAvatar = document.getElementById('regAvatar');
+    emojiList.forEach(e => {
+      const span = document.createElement('span');
+      span.className = 'avatar';
+      span.textContent = e;
+      span.dataset.avatar = e;
+      if (e === regAvatar.value) span.classList.add('selected');
+      span.onclick = function() {
+        document.querySelectorAll('.avatar').forEach(a => a.classList.remove('selected'));
+        span.classList.add('selected');
+        regAvatar.value = e;
+      };
+      avatarsDiv.appendChild(span);
+    });
+  </script>
+  <script src="user.js"></script>
+</body>
+</html>

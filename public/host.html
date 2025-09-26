@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ведущий — Quiz Party</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body, html {
+      background: #f7f9ff;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+    #host-main-layout {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 95vh;
+      gap: 40px;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    #host-center {
+      flex: 1 1 700px;
+      max-width: 850px;
+      background: #fff;
+      margin-top: 42px;
+      border-radius: 24px;
+      box-shadow: 0 4px 44px #dde4ff77;
+      padding: 36px 44px 32px 44px;
+      min-width: 380px;
+      position: relative;
+    }
+    #host-sidebar {
+      flex: 0 0 350px;
+      max-width: 350px;
+      background: #f7faff;
+      margin-top: 42px;
+      border-radius: 24px;
+      box-shadow: 0 4px 44px #dde4ff33;
+      padding: 36px 22px 32px 22px;
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .host-room-code {
+      font-size: 1.3em;
+      font-weight: bold;
+      color: #3749b6;
+      letter-spacing: 6px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    #createBlock label, #createBlock select, #createBlock button {
+      font-size: 1.4em;
+    }
+    #createBlock button, #startGameBtn {
+      font-size: 1.5em;
+      padding: 18px 38px;
+      border-radius: 12px;
+      margin: 18px 0 0 0;
+      width: 86%;
+      max-width: 390px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    #hostGameArea {
+      font-size: 1.5em;
+      margin-top: 24px;
+      min-height: 220px;
+    }
+    #hostTimerBlock {
+      font-size: 2.2em;
+      margin-top: 18px;
+      min-height: 2.7em;
+    }
+    #playersList {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    #playersList li {
+      font-size: 1.25em;
+      background: #fff;
+      border-radius: 8px;
+      margin: 6px 0;
+      padding: 10px 10px;
+      text-align: left;
+      box-shadow: 0 2px 10px #dde4ff44;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pause-btn-top {
+      padding: 7px 20px;
+      font-size: 1.15em;
+      border-radius: 8px;
+      background: #eaefff;
+      color: #3047a1;
+      border: 1.5px solid #9cb6e6;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .2s, box-shadow .2s;
+      box-shadow: 0 2px 10px #dde4ff44;
+      min-width: 70px;
+      margin-top: 24px;
+      margin-bottom: 8px;
+    }
+    .pause-btn-top:hover {
+      background: #d8e2ff;
+      color: #1a265d;
+      border-color: #6e8edc;
+    }
+    .answers-area {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: stretch;
+      max-width: 480px;
+    }
+    .answer-btn-preview {
+      display: block;
+      background: #f6faff;
+      border: 2.5px solid #b8c9e8;
+      border-radius: 16px;
+      font-size: 1.15em;
+      font-weight: 500;
+      padding: 18px 0;
+      color: #3749b6;
+      text-align: center;
+      margin: 0 auto;
+      width: 100%;
+      box-shadow: 0 2px 10px #dde4ff22;
+      cursor: default;
+      user-select: none;
+      transition: background .15s, border .18s;
+      letter-spacing: 1px;
+    }
+    @media (max-width: 1100px) {
+      #host-main-layout { flex-direction:column; align-items:stretch; }
+      #host-center, #host-sidebar { max-width: 100%; }
+      #host-sidebar { margin-top:16px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="host-main-layout">
+    <div id="host-center">
+      <div id="createBlock">
+        <label>Выберите пак вопросов:</label>
+        <select id="packSelect"></select>
+        <br><br>
+        <label>Время на вопрос:</label>
+        <select id="timeSelect">
+          <option value="5">5 сек</option>
+          <option value="10">10 сек</option>
+          <option value="15" selected>15 сек</option>
+          <option value="20">20 сек</option>
+        </select>
+        <br><br>
+        <button id="createRoomBtn">Создать комнату</button>
+        <div id="createMessage"></div>
+      </div>
+      <div id="roomBlock" style="display:none;">
+        <!-- Код комнаты больше не тут! -->
+        <!-- <h2>Код комнаты: <span id="roomCode"></span></h2> -->
+        <!-- Кнопка паузы убрана -->
+        <button id="startGameBtn">Запустить игру</button>
+        <div id="hostGameArea" style="margin-top:28px;"></div>
+        <div id="hostTimerBlock" class="timer-block"></div>
+      </div>
+      <p style="margin-top:28px;"><a href="welcome.html">На главную</a></p>
+    </div>
+    <div id="host-sidebar">
+      <div id="hostRoomCode" class="host-room-code"></div>
+      <h2 style="text-align:center; font-size:2em; margin-bottom:18px;">Игроки</h2>
+      <ul id="playersList"></ul>
+      <button id="pauseGameBtn" class="pause-btn-top" style="display:none;">Пауза</button>
+    </div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="host.js"></script>
+</body>
+</html>

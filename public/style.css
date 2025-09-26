@@ -1,0 +1,80 @@
+body {
+  background: #f7f9ff;
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  color: #2c2c4e;
+  margin:0; padding:0;
+}
+#app {
+  max-width: 420px;
+  margin: 0 auto;
+  margin-top: 16px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px #dde4ff66;
+  padding: 30px 22px 24px 22px;
+}
+input, button, select {
+  font-size: 1em;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccd;
+  outline: none;
+}
+button {
+  background: #5566ee;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background .2s, box-shadow .2s;
+}
+button:hover {
+  background: #3749b6;
+}
+.choiceBtn {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  background: #eaefff;
+  color: #222;
+  border: 1px solid #c9cdf7;
+  font-size: 1.1em;
+}
+.choiceBtn.correct { background: #d4ffdb !important; border-color: #91e0a4; }
+.choiceBtn.incorrect { background: #ffd4d4 !important; border-color: #e09191; }
+.timer-icon {
+  font-size: 2em;
+  vertical-align: middle;
+  margin-right: 7px;
+}
+.player-timer {
+  font-size: 2em;
+  font-weight: bold;
+  margin: 10px 0 0 0;
+  text-align: center;
+}
+.player-timer-red {
+  color: #e22;
+  animation: shake .45s linear infinite;
+}
+/* ДЛЯ HOST TIMER */
+.timer-red {
+  color: #e22 !important;
+}
+.timer-shake {
+  animation: shake .45s linear infinite;
+}
+@keyframes shake {
+  0% { transform: translateX(0);}
+  15% { transform: translateX(-2px);}
+  25% { transform: translateX(3px);}
+  35% { transform: translateX(-3px);}
+  45% { transform: translateX(3px);}
+  55% { transform: translateX(-2px);}
+  100% { transform: translateX(0);}
+}
+@media (max-width: 600px) {
+  #app { padding: 10px 2vw 14px 2vw; font-size:1em;}
+  h1 { font-size: 1.3em; }
+  h2 { font-size: 1.05em; }
+}

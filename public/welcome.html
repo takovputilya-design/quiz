@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Добро пожаловать — Quiz Party</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .role-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 48px;
+      max-width: 340px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .role-btn {
+      font-size: 1.3em;
+      padding: 28px 0;
+      border-radius: 12px;
+      border: none;
+      background: #f4f4ff;
+      color: #2c2c4e;
+      font-weight: bold;
+      cursor: pointer;
+      transition: box-shadow .2s, background .2s;
+      box-shadow: 0 2px 12px #0001;
+    }
+    .role-btn:hover {
+      background: #e2e2ff;
+      box-shadow: 0 4px 20px #5566ee44;
+    }
+    #globalLeaderboard {margin-top:50px;}
+    #globalLeaderboard table {width:100%; max-width:500px; margin:auto; border-collapse:collapse;}
+    #globalLeaderboard th, #globalLeaderboard td {padding:7px 4px;}
+    #globalLeaderboard th {background:#eaefff;}
+    #globalLeaderboard tr:nth-child(even) {background:#f6faff;}
+  </style>
+</head>
+<body>
+  <div id="app" style="text-align:center;">
+    <h1 style="margin-top:40px;">Quiz Party</h1>
+    <div class="role-btns">
+      <button class="role-btn" onclick="window.location='host.html'">Я ведущий</button>
+      <button class="role-btn" onclick="window.location='login.html'">Я игрок</button>
+    </div>
+    <div id="globalLeaderboard"></div>
+  </div>
+  <script>
+    fetch('/leaderboard').then(r => r.json()).then(data => {
+      const lbDiv = document.getElementById('globalLeaderboard');
+      lbDiv.innerHTML = '<h2>Глобальный лидерборд</h2>' +
+        '<table>' +
+        '<tr><th>Место</th><th>Аватар</th><th>Ник</th><th>Игры</th><th>Очки</th></tr>' +
+        data.map((u, idx) =>
+          `<tr style="text-align:center;">
+            <td>${idx+1}</td>
+            <td style="font-size:2em;">${u.avatar}</td>
+            <td>${u.username}</td>
+            <td>${u.gamesPlayed}</td>
+            <td>${u.totalScore}</td>
+          </tr>`
+        ).join('') + '</table>';
+    });
+  </script>
+</body>
+</html>
